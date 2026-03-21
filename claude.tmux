@@ -24,3 +24,7 @@ for option in status-right status-left; do
         tmux set-option -g "$option" "$replaced"
     fi
 done
+
+# Set up popup key binding
+popup_key=$(get_tmux_option "@claude-popup-key" "f")
+tmux bind-key "$popup_key" display-popup -E -w 80% -h 70% "$CURRENT_DIR/scripts/popup.sh"

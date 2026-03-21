@@ -24,6 +24,7 @@ Each session shows as `<icon> <directory>`, e.g. `⏳ my-project | 💤 other-pr
 - [tmux](https://github.com/tmux/tmux) >= 3.0
 - [Claude Code](https://claude.com/claude-code)
 - [jq](https://jqlang.github.io/jq/)
+- [fzf](https://github.com/junegunn/fzf) (optional, for the session switcher popup)
 
 ## Installation
 
@@ -84,6 +85,18 @@ run '~/path/to/tmux-claude/claude.tmux'
 
 Put `#{claude_status}` in whichever status option your theme uses, then ensure `claude.tmux` runs after the theme.
 
+## Session Switcher Popup
+
+Press `prefix + f` to open an fzf popup listing all active Claude Code sessions. The left side shows each session's status icon, working directory, and tmux pane location. The right side shows a live preview of the pane contents. Select a session to switch to its pane.
+
+Sessions not running inside a tmux pane are shown as `[detached]`.
+
+To change the key binding:
+
+```tmux
+set -g @claude-popup-key 'C-f'
+```
+
 ## How it works
 
 The plugin has two parts:
@@ -91,6 +104,8 @@ The plugin has two parts:
 1. **Hook handler** (`scripts/hook.sh`) — Registered as a [Claude Code hook](https://docs.anthropic.com/en/docs/claude-code/hooks) for all status-relevant events. Writes the current status to `~/.claude/sessions/<PID>.status`.
 
 2. **Status script** (`scripts/status.sh`) — Called by tmux on each status refresh. Reads session files, verifies PIDs are alive, and outputs formatted status.
+
+3. **Session switcher** (`scripts/popup.sh`) — Opened via `prefix + f`. Lists active sessions, maps each Claude PID to its tmux pane by walking the process tree, and uses fzf with a pane preview to let you switch between sessions.
 
 Hooks are automatically added to `~/.claude/settings.json` when the plugin loads. No manual hook configuration needed.
 
