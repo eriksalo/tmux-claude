@@ -32,3 +32,7 @@ Supporting scripts:
 - PID discovery in hook.sh walks up the process tree from `$PPID` looking for a matching `.json` session file.
 - PID-to-pane mapping in popup.sh uses the same tree-walking pattern but matches against tmux pane PIDs from `tmux list-panes -a`.
 - The popup key binding defaults to `f` and is configurable via `@claude-popup-key` tmux option. Uses `tmux display-popup -E`.
+
+## Documentation
+
+When making changes that affect user-facing behavior, configuration, usage, or architecture, update both `README.md` and `CLAUDE.md` to reflect those changes. This includes adding/removing/renaming scripts, changing hook events, modifying status icons, altering key bindings, or changing installation/uninstall steps.
