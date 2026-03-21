@@ -75,7 +75,7 @@ set -g @plugin 'egel/tmux-gruvbox'
 set -g @tmux-gruvbox 'dark256'
 set -g @tmux-gruvbox-right-status-x '#{claude_status} | %d.%m.%Y'
 
-run '~/.tmux/plugins/tpm/tpm'
+run '~/.config/tmux/plugins/tpm/tpm'
 
 # Must be after TPM so the theme has already set status-right
 run '~/path/to/tmux-claude/claude.tmux'
@@ -123,7 +123,7 @@ Hooks are automatically added to `~/.claude/settings.json` when the plugin loads
 After removing the plugin from `tmux.conf`, clean up the Claude Code hooks:
 
 ```bash
-~/.tmux/plugins/tmux-claude/scripts/uninstall_hooks.sh
+~/.config/tmux/plugins/tmux-claude/scripts/uninstall_hooks.sh
 ```
 
 Or manually remove the `tmux-claude` entries from `~/.claude/settings.json`.
