@@ -1,10 +1,14 @@
 # tmux-claude
 
-Show [Claude Code](https://claude.com/claude-code) session status in your tmux status line.
+Show [Claude Code](https://claude.com/claude-code) session status in your tmux status line and quickly switch between sessions with an fzf popup.
 
 ![status bar](images/Screenshot%202026-03-21%20at%2019.43.52.png)
 
-Displays active Claude Code sessions with real-time status icons:
+## Why
+
+If you use tmux sessions per project, windows per repo, and panes for neovim, Claude Code, etc., you quickly lose track of what your Claude sessions are doing. Which one finished? Which one is waiting for permission? With multiple projects running in parallel, constantly switching panes just to check status is a drag. This plugin puts all that info in your status bar so you always know at a glance.
+
+## Status Icons
 
 | Icon | Status     | Meaning                |
 | ---- | ---------- | ---------------------- |
@@ -90,7 +94,7 @@ Put `#{claude_status}` in whichever status option your theme uses, then ensure `
 Press `prefix + f` to open an fzf popup listing all active Claude Code sessions.
 
 ![session switcher popup](images/Screenshot%202026-03-21%20at%2019.44.07.png)
- The left side shows each session's status icon, working directory, and tmux pane location. The right side shows a live preview of the pane contents. Select a session to switch to its pane.
+The left side shows each session's status icon, working directory, and tmux pane location. The right side shows a live preview of the pane contents. Select a session to switch to its pane.
 
 Sessions not running inside a tmux pane are shown as `[detached]`.
 
