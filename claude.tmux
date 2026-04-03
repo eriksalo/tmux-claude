@@ -27,4 +27,5 @@ done
 
 # Set up popup key binding
 popup_key=$(get_tmux_option "@claude-popup-key" "f")
-tmux bind-key "$popup_key" display-popup -E -w 80% -h 70% "$CURRENT_DIR/scripts/popup.sh"
+kill_key=$(get_tmux_option "@claude-popup-kill-key" "ctrl-x")
+tmux bind-key "$popup_key" display-popup -E -w 80% -h 70% "TMUX_CLAUDE_KILL_KEY='$kill_key' $CURRENT_DIR/scripts/popup.sh"

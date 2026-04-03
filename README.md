@@ -98,11 +98,16 @@ The left side shows each session's status icon, working directory, and tmux pane
 
 Sessions not running inside a tmux pane are shown as `[detached]`.
 
-To change the key binding:
+Press `ctrl-x` inside the popup to kill the pane of the currently selected session. The list refreshes automatically after the pane is killed.
+
+To change the key bindings:
 
 ```tmux
 set -g @claude-popup-key 'C-f'
+set -g @claude-popup-kill-key 'ctrl-k'
 ```
+
+The kill key value uses [fzf key notation](https://man.archlinux.org/man/fzf.1#AVAILABLE_KEYS) (e.g. `ctrl-x`, `ctrl-k`, `alt-d`).
 
 ## How it works
 

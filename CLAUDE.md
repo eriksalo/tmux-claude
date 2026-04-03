@@ -32,6 +32,7 @@ Supporting scripts:
 - PID discovery in hook.sh walks up the process tree from `$PPID` looking for a matching `.json` session file.
 - PID-to-pane mapping in popup.sh uses the same tree-walking pattern but matches against tmux pane PIDs from `tmux list-panes -a`.
 - The popup key binding defaults to `f` and is configurable via `@claude-popup-key` tmux option. Uses `tmux display-popup -E`.
+- Inside the popup, a kill-pane binding (default `ctrl-x`, configurable via `@claude-popup-kill-key`) kills the selected session's tmux pane and reloads the list. The kill key is passed to the script via `TMUX_CLAUDE_KILL_KEY` env var and uses fzf key notation.
 
 ## Documentation
 
