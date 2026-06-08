@@ -8,7 +8,7 @@ Verify the tmux-claude installation by checking each of the following. Report a 
 
 1. **Dependencies**: Check that `jq` is installed and on PATH. Check if `fzf` is installed (warn if missing, since it's optional).
 
-2. **Hook registration**: Read `~/.claude/settings.json` and verify that all expected tmux-claude hook entries exist (SessionStart, UserPromptSubmit, PreToolUse, Stop, StopFailure, Notification, SubagentStart, PreCompact, Elicitation, SessionEnd). Check that the hook command paths point to an existing `hook.sh` file.
+2. **Hook registration**: Read `~/.claude/settings.json` and verify that all expected tmux-claude hook entries exist (SessionStart, UserPromptSubmit, PreToolUse, Stop, PostToolUseFailure, Notification, SubagentStart, PreCompact, Elicitation, SessionEnd). Check that the hook command paths point to an existing `hook.sh` file.
 
 3. **Tmux status line**: Run `tmux show-option -gqv status-right` and `tmux show-option -gqv status-left` to check if either contains the `status.sh` invocation. Warn if neither does.
 

@@ -26,7 +26,7 @@ Supporting scripts:
 
 - All scripts are bash. The plugin requires `jq` as an external dependency. `fzf` is optional (needed only for the popup switcher).
 - Session state lives in `~/.claude/sessions/` — `.json` files track sessions, `.status` files track current state.
-- Hook events handled: SessionStart, UserPromptSubmit, PreToolUse, Stop, StopFailure, Notification, SubagentStart, PreCompact, Elicitation, SessionEnd.
+- Hook events handled: SessionStart, UserPromptSubmit, PreToolUse, Stop, PostToolUseFailure, Notification, SubagentStart, PreCompact, Elicitation, SessionEnd.
 - The `Notification` hook only triggers on `permission_prompt` matcher.
 - `SessionEnd` hook runs synchronously (no `async: true`) to ensure cleanup completes.
 - PID discovery in hook.sh walks up the process tree from `$PPID` looking for a matching `.json` session file.

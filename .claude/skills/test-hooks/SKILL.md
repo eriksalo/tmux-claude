@@ -23,7 +23,7 @@ Test these events in order:
 | SubagentStart      | thinking        |
 | PreCompact         | compacting      |
 | Elicitation        | input           |
-| StopFailure        | error           |
+| PostToolUseFailure | error           |
 | SessionEnd         | (file removed)  |
 
 Use a real PID (e.g. `$$`) and walk the process tree setup so hook.sh can find the session file. Report pass/fail for each event.

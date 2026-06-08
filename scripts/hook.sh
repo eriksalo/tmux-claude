@@ -34,7 +34,7 @@ case "$hook_event" in
         fi
         ;;
     Stop)             echo "idle"       > "$status_file" ;;
-    StopFailure)      echo "error"      > "$status_file" ;;
+    PostToolUseFailure) echo "error"    > "$status_file" ;;
     Notification)
         current=$(cat "$status_file" 2>/dev/null)
         [ "$current" != "input" ] && echo "permission" > "$status_file"

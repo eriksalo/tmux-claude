@@ -22,7 +22,7 @@ hooks_json=$(cat <<EOF
   "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "$HOOK_CMD", "async": true}]}],
   "PreToolUse":       [{"hooks": [{"type": "command", "command": "$HOOK_CMD", "async": true}]}],
   "Stop":             [{"hooks": [{"type": "command", "command": "$HOOK_CMD", "async": true}]}],
-  "StopFailure":      [{"hooks": [{"type": "command", "command": "$HOOK_CMD", "async": true}]}],
+  "PostToolUseFailure": [{"hooks": [{"type": "command", "command": "$HOOK_CMD", "async": true}]}],
   "Notification":     [{"matcher": "permission_prompt", "hooks": [{"type": "command", "command": "$HOOK_CMD", "async": true}]}],
   "SubagentStart":    [{"hooks": [{"type": "command", "command": "$HOOK_CMD", "async": true}]}],
   "PreCompact":       [{"hooks": [{"type": "command", "command": "$HOOK_CMD", "async": true}]}],
